@@ -1,16 +1,14 @@
 import mysql.connector
 
-# ---------- CONNECT DATABASE ----------
 conn = mysql.connector.connect(
     host="localhost",
     user="root",
-    password="Lochan@123",   # change this
+    password="Your Password",   # change this
     database="student_db"
 )
 
 cursor = conn.cursor()
 
-# ---------- ADD STUDENT ----------
 def add_student():
     name = input("Enter name: ")
     roll_no = input("Enter roll no: ")
@@ -24,7 +22,6 @@ def add_student():
 
     print("Student added successfully!")
 
-# ---------- VIEW STUDENTS ----------
 def view_students():
     cursor.execute("SELECT * FROM students")
     records = cursor.fetchall()
@@ -33,7 +30,6 @@ def view_students():
     for row in records:
         print(row)
 
-# ---------- UPDATE STUDENT ----------
 def update_student():
     roll_no = input("Enter roll no to update marks: ")
     new_marks = int(input("Enter new marks: "))
@@ -46,7 +42,6 @@ def update_student():
 
     print("Student updated successfully!")
 
-# ---------- DELETE STUDENT ----------
 def delete_student():
     roll_no = input("Enter roll no to delete: ")
 
@@ -58,7 +53,6 @@ def delete_student():
 
     print("Student deleted successfully!")
 
-# ---------- MENU ----------
 while True:
     print("\n===== STUDENT MANAGEMENT SYSTEM =====")
     print("1. Add Student")
